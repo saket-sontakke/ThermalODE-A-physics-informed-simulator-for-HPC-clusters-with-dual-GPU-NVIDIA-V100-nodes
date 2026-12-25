@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* 1. Override Tailwind v4's default OS dark mode behavior to use your class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  /* Tell the browser to use light native controls */
+  color-scheme: light; 
+}
+
+/* 2. Bind your background/foreground variables to the .dark class instead of the OS media query */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  /* Tell the browser to use dark native controls globally */
+  color-scheme: dark; 
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* --- THEME-AWARE CUSTOM SCROLLBARS --- */
+
+/* Firefox standard properties */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent; /* Tailwind slate-300 */
+}
+
+.dark .custom-scrollbar {
+  scrollbar-color: #334155 transparent; /* Tailwind slate-700 */
+}
+
+/* Webkit properties (Chrome, Safari, Edge) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1; /* Tailwind slate-300 */
+  border-radius: 10px;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #334155; /* Tailwind slate-700 */
+}
+
+/* Hover states for the scrollbar thumb */
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8; /* Tailwind slate-400 */
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #475569; /* Tailwind slate-600 */
+}
+
+/* Hide native number input arrows so we can use our custom themeable ones */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield; /* For Firefox */
+}
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-block: .35em; }
+
+.setup-page {
+  --gap: clamp(12px, 2.4vh, 28px);
+  padding: var(--gap);
+  display: grid;
+  gap: var(--gap);
+  align-content: start;
+  width: 100%;
+  min-width: 0;
+}
+.setup-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.08fr) minmax(0,1.12fr) minmax(0,1fr);
+  grid-template-areas: "workload cluster policy" "workload forecast policy";
+  gap: var(--gap);
+}
+.setup-page header, .setup-grid section {padding: var(--gap); min-width: 0}
+.setup-grid .workload {grid-area: workload}
+.setup-grid .cluster {grid-area: cluster}
+.setup-grid .forecast {grid-area: forecast}
+.setup-grid .policy {grid-area: policy}
+.setup-grid h2 {font-weight:700; margin-bottom:var(--gap); font-size:clamp(1rem,1.25vw,1.3rem)}
+.setup-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.setup-fields label {font-size:clamp(12px,1vw,15px); font-weight:500; min-width:0}
+.setup-grid p {font-size:clamp(12px,.95vw,15px);line-height:1.5; margin-top:var(--gap);color:#475569}
+.dark .setup-grid p {color:#a5b4c8}
+.policy-card {display:block;text-align:left;width:100%;border-width:1px;border-radius:10px;font-size:14px;padding:var(--gap);margin-top:var(--gap)}
+.setup-page button:not(:disabled) {cursor:pointer}
+@media(min-width:768px) and (max-height:640px), (min-width:768px) and (max-width:1100px){
+  .setup-page {--gap:10px}
+  .setup-fields input,.setup-fields select {padding:7px;font-size:13px}
+  .setup-grid p {line-height:1.35}
+  .setup-page header {gap:7px}
+}
+@media(min-width:768px) and (max-height:530px){
+  .setup-page {--gap:6px}
+  .setup-fields input,.setup-fields select {padding:4px;margin-top:2px}
+  .setup-grid h2 {font-size:14px}
+}
+@media(max-width:767px){
+  .setup-grid {grid-template-columns:minmax(0,1fr);grid-template-areas:"workload" "cluster" "forecast" "policy"}
+}

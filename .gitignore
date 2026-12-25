@@ -12,7 +12,9 @@
 /info.docx
 /Synopsis
 /Mid-Sem
+/gitignore
 
 # Generated files
 .ipynb_checkpoints/
-__pycache__/
+__pycache__/thermal-simulator/
+Implementation/thermal-simulator/
